@@ -1,0 +1,63 @@
+<configuration>
+    <property name="SERVICE_NAME" value="${SERVICE_NAME:-configservice-api}"/>
+    <property name="SERVICE_VERSION" value="${SERVICE_VERSION:-unknown}"/>
+    <property name="ENVIRONMENT" value="${ENVIRONMENT:-dev}"/>
+    <property name="PLATFORM" value="${PLATFORM:-server}"/>
+    <property name="HOST" value="${HOST_INSTANCE_ID}"/>
+
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder class="net.logstash.logback.encoder.LoggingEventCompositeJsonEncoder">
+            <providers>
+                <timestamp>
+                    <fieldName>timestamp</fieldName>
+                    <pattern>yyyy-MM-dd'T'HH:mm:ss.SSSZ</pattern>
+                </timestamp>
+
+                <message>
+                    <fieldName>message</fieldName>
+                </message>
+
+                <logLevel>
+                    <fieldName>log.level</fieldName>
+                </logLevel>
+
+                <loggerName>
+                    <fieldName>logger</fieldName>
+                </loggerName>
+
+                <threadName>
+                    <fieldName>thread</fieldName>
+                </threadName>
+
+                <stackTrace>
+                    <fieldName>error.stack</fieldName>
+                </stackTrace>
+
+                <mdc>
+                    <includeMdcKey>trace.id</includeMdcKey>
+                    <includeMdcKey>span.id</includeMdcKey>
+                    <includeMdcKey>user.uid</includeMdcKey>
+                    <includeMdcKey>environment</includeMdcKey>
+                    <includeMdcKey>service.version</includeMdcKey>
+                    <includeMdcKey>service.name</includeMdcKey>
+                    <includeMdcKey>host</includeMdcKey>
+                </mdc>
+            </providers>
+        </encoder>
+    </appender>
+
+    <appender name="PLAIN" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>
+                %d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger - %msg%n
+            </pattern>
+        </encoder>
+    </appender>
+
+    <root level="INFO">
+        <appender-ref ref="STDOUT"/>
+<!--        <appender-ref ref="PLAIN"/>-->
+    </root>
+
+    <logger name="io.netty" level="INFO"/>
+</configuration>

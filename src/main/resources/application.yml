@@ -1,0 +1,151 @@
+logger:
+  levels:
+    io.micronaut.security: INFO
+    io.micronaut.flyway: DEBUG
+    org.flywaydb: DEBUG
+    io.micronaut.data.query: TRACE
+
+micronaut:
+  application:
+    name: configuration-service
+  server:
+    # AWS API Gateway HTTP API hard limit is 10 MB — increasing this has no effect for requests routed through the gateway
+    max-request-size: 10MB
+    default-content-type: application/json
+    cors:
+      enabled: true
+    configurations:
+      web:
+        allowed-origins:
+          - https://local.configservice.io:3000
+        allowed-methods: [ GET, POST, PUT, PATCH, DELETE, OPTIONS ]
+        allowed-headers: [ Authorization, Content-Type, X-Requested-With ]
+  metrics:
+    enabled: true
+    export:
+      newrelic:
+        enabled: true # Needed for custom metrics
+        apiKey: ${NEW_RELIC_LICENSE_KEY:}
+        serviceName: ${NEW_RELIC_APP_NAME:configservice-api}
+        step: PT1M
+    binders: # Agent will send these metrics
+      jvm:
+        enabled: false
+      web:
+        enabled: false
+      uptime:
+        enabled: false
+      processor:
+        enabled: false
+      files:
+        enabled: false
+      logback:
+        enabled: false
+  router:
+    static-resources:
+      configurations-docs-public-res:
+        paths: classpath:META-INF/swagger/views/swagger-ui/res
+        mapping: /configurations-docs/public/res/**
+      configurations-docs-public-spec:
+        paths: classpath:META-INF/swagger
+        mapping: /configurations-docs/public/swagger/**
+      configurations-docs-public:
+        paths: classpath:META-INF/swagger/views/swagger-ui/public
+        mapping: /configurations-docs/public/**
+      configurations-docs-private-res:
+        paths: classpath:META-INF/swagger/views/swagger-ui/res
+        mapping: /configurations-docs/private/res/**
+      configurations-docs-private-spec:
+        paths: classpath:META-INF/swagger
+        mapping: /configurations-docs/private/swagger/**
+      configurations-docs-private:
+        paths: classpath:META-INF/swagger/views/swagger-ui/private
+        mapping: /configurations-docs/private/**
+  security:
+    authentication: bearer
+    oauth2:
+      enabled: false
+    endpoints:
+      login:
+        enabled: false
+      logout:
+        enabled: false
+    token:
+      jwt:
+        enabled: false # We check jwt on API Gateway, and we use custom public tokens
+      propagation:
+        enabled: true
+        header:
+          header-name: "Authorization"
+          enabled: true
+        service-id-regex: "users-api"
+    intercept-url-map:
+      - access: isAnonymous()
+        pattern: /configurations-docs/**
+      - access: isAuthenticated()
+        pattern: /v1/configurations/**
+      - access: isAuthenticated()
+        pattern: /v1/apps/**
+      - access: isAuthenticated()
+        pattern: /v1/configuration-sets/**
+  http:
+    services:
+      users-api:
+        urls:
+          - ${USERS_API_URL:`https://api.dev.example.com`}
+  serde:
+    serialization:
+      inclusion: ALWAYS
+  openapi:
+    enabled: true
+    security-schemes:
+      BearerAuth:
+        type: http
+        scheme: bearer
+        bearerFormat: JWT
+
+datasources:
+  default:
+    db-type: postgres
+    dialect: POSTGRES
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:configurations}?currentSchema=${DB_SCHEMA:public}
+    username: ${DB_USERNAME:admin}
+    password: ${DB_PASSWORD:password}
+    transaction-manager-enabled: true
+    schema-generate: NONE
+    maximum-pool-size: ${DB_MAX_POOL_SIZE:20}
+
+flyway:
+  datasources:
+    default:
+      enabled: true
+      baseline-on-migrate: true
+      auto-migrate: true
+      default-schema: ${DB_SCHEMA:public}
+      schemas:
+        - ${DB_SCHEMA:public}
+      locations:
+        - classpath:db/migration
+
+aws:
+  s3:
+    bucket-name: ${S3_BUCKET:example-configservice-files}
+    urls-expiration-minutes: 15
+    region: ${AWS_REGION:us-east-1}
+  dynamodb:
+    app-versions-table: ${APP_VERSIONS_TABLE:configservice-app-versions-dev}
+secrets:
+  jira-user-parameter: /services/configuration-service/JIRA_USER
+  jira-api-key-parameter: /services/configuration-service/JIRA_TOKEN
+  dentalmesh-api-key-parameter: /services/workflow-jobs-service/DENTALMESH_TOKEN
+  cache-time: 5m
+app:
+  metadata:
+    service-name: ${NEW_RELIC_APP_NAME:configservice-api}
+    service-version: "1.0.0"
+    environment: ${ENVIRONMENT:local}
+    host: ${HOST_INSTANCE_ID:unknown-host}
+  upload:
+    signing-secret: ${UPLOAD_SIGNING_SECRET}
+    expiration-minutes: 15

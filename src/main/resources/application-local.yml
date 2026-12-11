@@ -1,0 +1,6 @@
+micronaut:
+  metrics:
+    enabled: false
+    export:
+      newrelic:
+        enabled: false

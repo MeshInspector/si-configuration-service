@@ -1,0 +1,6 @@
+applicationType: default
+defaultPackage: io.smileinspector.configservice
+testFramework: kotest
+sourceLanguage: kotlin
+buildTool: gradle_kotlin
+features: [ annotation-api, app-name, data, data-jdbc, discovery-core, github-workflow-ci, gradle, guice, http-client, jdbc-hikari, kotest, kotlin, kotlin-application, kotlin-extension-functions, ksp, logback, management, micrometer, micrometer-cloudwatch, micronaut-aot, micronaut-build, micronaut-http-validation, netty-server, object-storage-local, openapi, openapi-explorer, properties, readme, security, security-annotations, security-jwt, security-oauth2, serialization-jackson, shade, static-resources, test-resources, validation ]

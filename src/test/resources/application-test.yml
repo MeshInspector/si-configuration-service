@@ -1,0 +1,45 @@
+micronaut:
+  application:
+    name: configuration-service-test
+  security:
+    enabled: false
+  metrics:
+    enabled: false
+    export:
+      newrelic:
+        enabled: false
+      cloudwatch:
+        enabled: false
+  logger:
+    levels:
+      io.micronaut.http.client: DEBUG
+      io.micronaut.http.server: DEBUG
+      com.adalisk.services: DEBUG
+      io.micronaut.data.jdbc: DEBUG
+      org.testcontainers: DEBUG
+
+aws:
+  region: us-east-1
+  access-key: test
+  secret-key: test
+  s3:
+    bucket-name: configservice-files-test
+    region: us-east-1
+    urls-expiration-minutes: 15
+  dynamodb:
+    app-versions-table: app-versions-test
+
+datasources:
+  default:
+    url: ${datasources.default.url:`jdbc:postgresql://localhost:5432/configurations_test`}
+    username: ${datasources.default.username:postgres}
+    password: ${datasources.default.password:postgres}
+    driver-class-name: org.postgresql.Driver
+flyway:
+  datasources:
+    default:
+      enabled: true
+
+app:
+  upload:
+    signing-secret: test-signing-secret

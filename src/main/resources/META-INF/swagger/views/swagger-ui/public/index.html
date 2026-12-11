@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Configuration Service API</title>
+    <link rel="stylesheet" type="text/css" href="/configurations-docs/public/res/swagger-ui.css" >
+    <link rel="stylesheet" type="text/css" href="/configurations-docs/public/res/flattop.css" />
+    <link rel="icon" type="image/png" href="/configurations-docs/public/res/favicon-32x32.png" sizes="32x32" />
+    <link rel="icon" type="image/png" href="/configurations-docs/public/res/favicon-16x16.png" sizes="16x16" />
+</head>
+<body>
+<div id="swagger-ui"></div>
+<script src="/configurations-docs/public/res/swagger-ui-bundle.js"> </script>
+<script src="/configurations-docs/public/res/swagger-ui-standalone-preset.js"> </script>
+<script>
+    window.onload = function() {
+        window.ui = SwaggerUIBundle({
+            url: "/configurations-docs/public/swagger/configservice-api-public.yml",
+            dom_id: '#swagger-ui',
+            deepLinking: true,
+            presets: [
+                SwaggerUIBundle.presets.apis
+            ],
+            plugins: [
+                SwaggerUIBundle.plugins.DownloadUrl
+            ],
+            persistAuthorization: true,
+            tagsSorter: "alpha",
+            validatorUrl: null
+        })
+    }
+</script>
+</body>
+</html>

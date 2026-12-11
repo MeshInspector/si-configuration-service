@@ -1,0 +1,17 @@
+package io.smileinspector.configservice.dto
+
+import io.micronaut.serde.annotation.Serdeable
+import io.smileinspector.configservice.entity.ConfigurationType
+import java.util.UUID
+
+@Serdeable
+data class CreateConfigurationRequestDto(
+    val appName: String,
+    val configName: String,
+    val version: String,
+    val mimeType: String,
+    val type: ConfigurationType,
+    val accountUid: UUID? = null,
+    val userUid: UUID? = null,
+    val configurationSetUid: UUID? = null,
+)

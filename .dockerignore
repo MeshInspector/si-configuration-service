@@ -1,0 +1,12 @@
+.git
+.github
+.gradle
+.idea
+.junie
+.micronaut
+build
+terraform
+rds-terraform
+*.md
+*.http
+build*.sh
