@@ -39,3 +39,7 @@ Engineering rationale for the non-obvious shapes in the service.
 6. **A unified `ConfigurationsController` instead of per-scope controllers.** Earlier the service had `Default…`/`Account…`/`User…` controllers with stream-body create endpoints. Listing was duplicated three times, role checks were ad-hoc, and the stream endpoints couldn't satisfy the 10 MB gateway cap. Consolidation around one list endpoint (with role-based filtering) and one presigned upload flow cut the controller surface and centralized access control in `AccessControlService`.
 
 7. **Configurations at a fixed version are mutable.** An update at the same `(application, name, scope, version)` replaces the file in place; the version does not auto-bump. Lets admins fix typos and small content errors without forcing a coordinated client upgrade. Trade-off: downstream caches may briefly serve stale content. For genuinely incompatible changes, an admin uploads a new version explicitly.
+
+# License
+
+The source code in this repository is licensed under the GNU General Public License v3.0 only (`GPL-3.0-only`). The full text is in [LICENSE](LICENSE).
