@@ -12,7 +12,7 @@ Central store of versioned configuration files for Smile Inspector applications.
 
 - **JDK 21** — Gradle wrapper is bundled, no separate Gradle install needed.
 - **Docker** running locally — tests use Testcontainers to spin up PostgreSQL and LocalStack S3.
-- Environment variables for the runtime target (set them in a local `.env` or via your shell): `DB_HOST`, `DB_USERNAME`, `DB_PASSWORD`, `DB_NAME`, `S3_BUCKET`, `AWS_REGION`, `USERS_API_URL`, `UPLOAD_SIGNING_SECRET`. Defaults wired into `application-local.yml` cover most of them for a `localhost` dev environment.
+- Environment variables for the runtime target (set them in a local `.env` or via your shell): `DB_HOST`, `DB_USERNAME`, `DB_PASSWORD`, `DB_NAME`, `S3_BUCKET`, `AWS_REGION`, `USERS_API_URL`, `UPLOAD_SIGNING_SECRET`, and optionally `JIRA_USER_PARAM`, `JIRA_TOKEN_PARAM`, `DENTALMESH_TOKEN_PARAM` (SSM parameter names, defaults under `/services/`). Defaults wired into `application-local.yml` cover most of them for a `localhost` dev environment.
 
 ## Quick start
 

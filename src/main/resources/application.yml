@@ -136,9 +136,9 @@ aws:
   dynamodb:
     app-versions-table: ${APP_VERSIONS_TABLE:configservice-app-versions-dev}
 secrets:
-  jira-user-parameter: /services/configuration-service/JIRA_USER
-  jira-api-key-parameter: /services/configuration-service/JIRA_TOKEN
-  dentalmesh-api-key-parameter: /services/workflow-jobs-service/DENTALMESH_TOKEN
+  jira-user-parameter: ${JIRA_USER_PARAM:/services/configuration-service/JIRA_USER}
+  jira-api-key-parameter: ${JIRA_TOKEN_PARAM:/services/configuration-service/JIRA_TOKEN}
+  dentalmesh-api-key-parameter: ${DENTALMESH_TOKEN_PARAM:/services/workflow-jobs-service/DENTALMESH_TOKEN}
   cache-time: 5m
 app:
   metadata:
