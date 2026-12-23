@@ -143,7 +143,8 @@ secrets:
 app:
   metadata:
     service-name: ${NEW_RELIC_APP_NAME:configservice-api}
-    service-version: "1.0.0"
+    service-version: ${SERVICE_VERSION:1.0.0}
+    instance-key: ${INSTANCE_KEY:undefined}
     environment: ${ENVIRONMENT:local}
     host: ${HOST_INSTANCE_ID:unknown-host}
   upload:

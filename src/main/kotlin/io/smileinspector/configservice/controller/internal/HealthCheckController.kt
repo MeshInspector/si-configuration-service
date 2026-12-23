@@ -1,6 +1,7 @@
 package io.smileinspector.configservice.controller.internal
 
 import io.github.oshai.kotlinlogging.KotlinLogging
+import io.micronaut.context.annotation.Value
 import io.micronaut.http.HttpResponse
 import io.micronaut.http.HttpStatus
 import io.micronaut.http.MediaType
@@ -25,11 +26,15 @@ private val logger = KotlinLogging.logger {}
 open class HealthCheckController(
     private val configurationRepository: ConfigurationRepository,
     private val storageService: StorageService,
+    @param:Value("\${app.metadata.service-version}") private val serviceVersion: String,
+    @param:Value("\${app.metadata.instance-key}") private val instanceKey: String,
 ) {
 
     @Get("/status")
     @Produces(MediaType.APPLICATION_JSON)
-    open suspend fun status(): HttpResponse<HealthCheckResponseDto> = HttpResponse.ok(HealthCheckResponseDto())
+    open suspend fun status(): HttpResponse<HealthCheckResponseDto> =
+        HttpResponse
+            .ok(HealthCheckResponseDto.up(serviceVersion, instanceKey))
 
     @Get(HEALTH_CHECK_PATH)
     @Produces(MediaType.APPLICATION_JSON)
@@ -37,12 +42,14 @@ open class HealthCheckController(
         try {
             configurationRepository.ping()
             storageService.ping()
-            HttpResponse.ok(HealthCheckResponseDto())
+            HttpResponse
+                .ok(HealthCheckResponseDto.up(serviceVersion, instanceKey))
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
             logger.error(e) { "Health check failed" }
-            HttpResponse.status<HealthCheckResponseDto>(HttpStatus.SERVICE_UNAVAILABLE)
-                .body(HealthCheckResponseDto(status = "DOWN", message = "Database or S3 is unavailable"))
+            HttpResponse
+                .status<HealthCheckResponseDto>(HttpStatus.SERVICE_UNAVAILABLE)
+                .body(HealthCheckResponseDto.down(serviceVersion, instanceKey, message = "Database or S3 is unavailable"))
         }
 }
