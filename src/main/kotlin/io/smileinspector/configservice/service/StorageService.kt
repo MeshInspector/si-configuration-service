@@ -171,12 +171,11 @@ class StorageService(
         asyncClient.deleteObject(request).await()
         logger.debug { "Successfully deleted from S3: key=$s3key" }
     }
-
-    private fun isMissingObjectError(error: Throwable): Boolean {
-        return generateSequence(error) { it.cause }.any { cause ->
-            cause is NoSuchKeyException || (cause is S3Exception && cause.statusCode() == 404)
-        }
-    }
 }
+
+internal fun isMissingObjectError(error: Throwable): Boolean =
+    generateSequence(error) { it.cause }.any { cause ->
+        cause is NoSuchKeyException || (cause is S3Exception && cause.statusCode() == 404)
+    }
 
 data class StoredObjectHead(val metadata: Map<String, String>, val lastModified: Instant)

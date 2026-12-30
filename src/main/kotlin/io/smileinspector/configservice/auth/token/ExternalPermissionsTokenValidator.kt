@@ -10,6 +10,7 @@ import io.micronaut.security.token.validator.TokenValidator
 import io.smileinspector.configservice.auth.context.ACCOUNT_NAME_ATTR
 import io.smileinspector.configservice.auth.context.ACCOUNT_UID_ATTR
 import io.smileinspector.configservice.auth.context.USER_DISABLED_ATTR
+import io.smileinspector.configservice.auth.context.USER_EMAIL_ATTR
 import io.smileinspector.configservice.auth.context.USER_UID_ATTR
 import io.smileinspector.configservice.client.UsersApiClient
 import io.smileinspector.configservice.client.dto.PermissionsResponseDto
@@ -45,6 +46,7 @@ class ExternalPermissionsTokenValidator(
             response.permissions.map { it.permissionCode },
             mapOf(
                 USER_UID_ATTR to response.userUid,
+                USER_EMAIL_ATTR to response.userEmail,
                 USER_DISABLED_ATTR to response.disabled,
                 ACCOUNT_UID_ATTR to response.accountUid,
                 ACCOUNT_NAME_ATTR to response.accountName

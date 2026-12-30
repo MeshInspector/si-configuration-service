@@ -28,6 +28,9 @@ aws:
     urls-expiration-minutes: 15
   dynamodb:
     app-versions-table: app-versions-test
+    app-installers-table: app-installers-test
+  installers:
+    bucket-name: installers-test
 
 datasources:
   default:

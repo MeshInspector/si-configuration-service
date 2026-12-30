@@ -87,6 +87,8 @@ micronaut:
       - access: isAuthenticated()
         pattern: /v1/apps/**
       - access: isAuthenticated()
+        pattern: /v1/installers/**
+      - access: isAuthenticated()
         pattern: /v1/configuration-sets/**
   http:
     services:
@@ -135,6 +137,10 @@ aws:
     region: ${AWS_REGION:us-east-1}
   dynamodb:
     app-versions-table: ${APP_VERSIONS_TABLE:configservice-app-versions-dev}
+    # empty where installers are not published: their endpoints answer 503
+    app-installers-table: ${APP_INSTALLERS_TABLE:}
+  installers:
+    bucket-name: ${INSTALLERS_BUCKET:}
 secrets:
   jira-user-parameter: ${JIRA_USER_PARAM:/services/configuration-service/JIRA_USER}
   jira-api-key-parameter: ${JIRA_TOKEN_PARAM:/services/configuration-service/JIRA_TOKEN}

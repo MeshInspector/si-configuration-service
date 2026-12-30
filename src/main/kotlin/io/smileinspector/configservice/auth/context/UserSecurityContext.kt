@@ -7,6 +7,7 @@ import jakarta.inject.Singleton
 import java.util.UUID
 
 const val USER_UID_ATTR = "userUid"
+const val USER_EMAIL_ATTR = "userEmail"
 const val USER_DISABLED_ATTR = "disabled"
 const val ACCOUNT_UID_ATTR = "accountUid"
 const val ACCOUNT_NAME_ATTR = "accountName"
@@ -15,6 +16,8 @@ const val ACCOUNT_NAME_ATTR = "accountName"
 open class UserSecurityContext(private val securityService: SecurityService) {
 
     open fun getCurrentUserUid(): UUID = authentication().attributes[USER_UID_ATTR] as UUID
+
+    open fun getCurrentUserEmail(): String = authentication().attributes[USER_EMAIL_ATTR] as String
 
     open fun getAccountUid(): UUID = authentication().attributes[ACCOUNT_UID_ATTR] as UUID
 
